@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVoice - Student Feedback System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            color: #26312D;
+            background-color: white;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        a {
+            text-decoration: none;
+        }
+        #loadingPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #F7F3EA;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .loading-box {
+            width: 430px;
+            max-width: 90%;
+            background-color: white;
+            text-align: center;
+            padding: 45px 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(36, 72, 63, 0.15);
+        }
+        .loading-logo {
+            width: 65px;
+            height: 65px;
+            margin: auto;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #24483F;
+            color: white;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .loading-box h1 {
+            color: #24483F;
+            margin-bottom: 5px;
+        }
+        .loading-box p {
+            color: #68736D;
+            margin-bottom: 22px;
+        }
+        .container {
+            width: 400px;
+            max-width: 100%;
+            margin: auto;
+            border: 2px solid navy;
+        }
+        .square {
+            width: 5%;
+            height: 20px;
+            background-color: green;
+            animation: mymoves 5s 1 linear forwards;
+        }
+        .load {
+            width: 400px;
+            max-width: 100%;
+            margin: auto;
+        }
+        @keyframes mymoves {
+            0% {
+                width: 5%;
+            }
+            25% {
+                width: 25%;
+            }
+            50% {
+                width: 50%;
+            }
+            75% {
+                width: 75%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+        .navbar {
+            height: 75px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: white;
+            border-bottom: 1px solid #DDE4DE;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #24483F;
+            font-size: 21px;
+            font-weight: bold;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #24483F;
+            color: white;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        nav a {
+            color: #68736D;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #C96A4A;
+        }
+        .nav-login {
+            padding: 10px 20px;
+            background-color: #24483F;
+            color: white !important;
+            border-radius: 7px;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 25px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .bar {
+            width: 100%;
+            height: 3px;
+            background-color: #111;
+            border-radius: 5px;
+        }
+        .hero {
+            min-height: 620px;
+            padding: 80px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background-color: #F7F3EA;
+        }
+        .hero-content {
+            max-width: 620px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 8px 14px;
+            background-color: #E8F0EA;
+            color: #24483F;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .hero h1 {
+            color: #24483F;
+            font-size: 60px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+        .hero h1 span {
+            color: #C96A4A;
+        }
+        .hero p {
+            color: #68736D;
+            font-size: 18px;
+            max-width: 560px;
+            margin-bottom: 25px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .primary {
+            background-color: #24483F;
+            color: white;
+        }
+        .primary:hover {
+            background-color: #5F8068;
+        }
+        .secondary {
+            background-color: white;
+            color: #24483F;
+            border: 1px solid #DDE4DE;
+        }
+        .secondary:hover {
+            border-color: #C96A4A;
+            color: #C96A4A;
+        }
+        .trust {
+            margin-top: 20px;
+            color: #68736D;
+            font-size: 12px;
+        }
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+        }
+        .dashboard {
+            width: 430px;
+            max-width: 100%;
+            background-color: white;
+            border: 1px solid #DDE4DE;
+            border-radius: 18px;
+            padding: 27px;
+            box-shadow: 0 15px 35px rgba(36,72,63,0.12);
+        }
+        .dash-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .dash-top small {
+            color: #68736D;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        .dash-top h3 {
+            color: #24483F;
+            margin-top: 4px;
+        }
+        .check {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #E8F0EA;
+            color: #5F8068;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            color: #68736D;
+            font-size: 13px;
+            margin: 15px 0 7px;
+        }
+        .row strong {
+            color: #24483F;
+        }
+        .progress {
+            height: 8px;
+            background-color: #E9EDE9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress span {
+            display: block;
+            width: 92%;
+            height: 100%;
+            background-color: #5F8068;
+        }
+        .stars {
+            color: #C96A4A;
+            letter-spacing: 3px;
+            margin: 8px 0 18px;
+        }
+        .mini {
+            display: flex;
+            gap: 12px;
+            padding: 14px;
+            background-color: #F7F3EA;
+            border-radius: 10px;
+        }
+        .avatar {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #24483F;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        .mini strong {
+            font-size: 13px;
+        }
+        .mini p {
+            margin: 2px 0 0;
+            font-size: 11px;
+        }
+        .stats {
+            width: 85%;
+            margin: -25px auto 0;
+            position: relative;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(36,72,63,0.12);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 25px;
+        }
+        .stat {
+            text-align: center;
+            border-right: 1px solid #DDE4DE;
+        }
+        .stat:last-child {
+            border: none;
+        }
+        .stat strong {
+            display: block;
+            color: #24483F;
+            font-size: 27px;
+        }
+        .stat span {
+            color: #68736D;
+            font-size: 13px;
+        }
+        .section {
+            padding: 95px 8%;
+        }
+        .heading {
+            max-width: 680px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+        .eyebrow {
+            color: #C96A4A;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .heading h2 {
+            color: #24483F;
+            font-size: 42px;
+            line-height: 1.1;
+            margin: 10px 0 15px;
+        }
+        .heading h2 span {
+            color: #C96A4A;
+        }
+        .heading p {
+            color: #68736D;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .feature {
+            padding: 30px;
+            border: 1px solid #DDE4DE;
+            border-radius: 15px;
+            background-color: white;
+        }
+        .feature:hover {
+            border-color: #5F8068;
+        }
+        .icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #E8F0EA;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+        .feature h3 {
+            color: #24483F;
+            margin-bottom: 8px;
+        }
+        .feature p {
+            color: #68736D;
+            font-size: 14px;
+        }
+        .how {
+            padding: 95px 8%;
+            background-color: #F3F6F1;
+        }
+        .steps {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .step {
+            text-align: center;
+        }
+        .number {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #24483F;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        .step h3 {
+            color: #24483F;
+            margin-bottom: 8px;
+        }
+        .step p {
+            color: #68736D;
+            font-size: 14px;
+        }
+        .cta {
+            margin: 65px 8%;
+            padding: 50px 7%;
+            border-radius: 20px;
+            background-color: #24483F;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .cta .eyebrow {
+            color: #E8C1B4;
+        }
+        .cta h2 {
+            font-size: 40px;
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+        .cta p {
+            color: #D7E0DA;
+            max-width: 600px;
+        }
+        .white {
+            background-color: white;
+            color: #24483F;
+            white-space: nowrap;
+        }
+        .white:hover {
+            color: #C96A4A;
+        }
+        footer {
+            background-color: #1B352F;
+            color: #C8D3CD;
+            padding: 50px 8% 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 35px;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        footer h4 {
+            color: white;
+            margin-bottom: 12px;
+        }
+        footer a {
+            display: block;
+            margin: 7px 0;
+            font-size: 13px;
+            color: #C8D3CD;
+        }
+        footer p {
+            font-size: 13px;
+        }
+        footer a:hover {
+            color: #E8C1B4;
+        }
+        .copy {
+            border-top: 1px solid #315047;
+            padding-top: 18px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* ===== Login Modal ===== */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(27, 53, 47, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-modal:target {
+            display: flex;
+        }
+        .login-box {
+            position: relative;
+            width: 400px;
+            max-width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 35px;
+            box-shadow: 0 15px 40px rgba(36, 72, 63, 0.25);
+        }
+        .login-close {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            color: #68736D;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .login-close:hover {
+            background-color: #F7F3EA;
+            color: #C96A4A;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .login-header .logo-icon {
+            margin: 0 auto 12px;
+        }
+        .login-header h2 {
+            color: #24483F;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+        .login-header p {
+            color: #68736D;
+            font-size: 14px;
+        }
+        .login-form label {
+            display: block;
+            color: #24483F;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .login-form .field {
+            margin-bottom: 18px;
+        }
+        .login-form input[type="email"],
+        .login-form input[type="password"],
+        .login-form input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #DDE4DE;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            color: #26312D;
+        }
+        .login-form input:focus {
+            outline: none;
+            border-color: #5F8068;
+        }
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+        .login-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #68736D;
+            font-weight: normal;
+            margin: 0;
+        }
+        .login-options a {
+            color: #C96A4A;
+            font-weight: bold;
+        }
+        .login-submit {
+            width: 100%;
+            padding: 13px;
+            background-color: #24483F;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .login-submit:hover {
+            background-color: #5F8068;
+        }
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 22px 0;
+            color: #68736D;
+            font-size: 12px;
+        }
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #DDE4DE;
+        }
+        .login-footer-text {
+            text-align: center;
+            font-size: 13px;
+            color: #68736D;
+        }
+        .login-footer-text a {
+            color: #24483F;
+            font-weight: bold;
+        }
+        @media (max-width: 420px) {
+            .login-box {
+                padding: 30px 22px;
+            }
+        }
+        /* ===== End Login Modal ===== */
+
+        /* ===== Feedback Page ===== */
+        .login-form select,
+        .login-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #DDE4DE;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            color: #26312D;
+        }
+        .login-form textarea {
+            resize: none;
+            height: 90px;
+        }
+        a.login-submit {
+            display: block;
+            text-align: center;
+        }
+        /* ===== End Feedback Page ===== */
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content {
+                margin: auto;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .stat:nth-child(2) {
+                border: none;
+            }
+            .features,
+            .steps {
+                grid-template-columns: 1fr;
+                max-width: 550px;
+            }
+            .cta {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 0 5%;
+            }
+            .hamburger {
+                display: flex;
+            }
+            nav {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 5%;
+                background-color: white;
+                border-bottom: 1px solid #DDE4DE;
+            }
+            nav.open {
+                display: flex;
+            }
+            nav a {
+                padding: 12px 10px;
+            }
+            .nav-login {
+                text-align: center;
+                margin: 5px 0 10px;
+            }
+            .hero {
+                padding: 55px 6%;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            .stats {
+                width: 90%;
+            }
+            .section,
+            .how {
+                padding: 70px 6%;
+            }
+            .cta {
+                margin: 35px 5%;
+                padding: 40px 7%;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        @media (max-width: 420px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+            }
+            .dashboard {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loadingPage">
+    <div class="loading-box">
+        <div class="loading-logo">
+            EV
+        </div>
+        <h1>
+            EduVoice
+        </h1>
+        <p>
+            Student Feedback System
+        </p>
+        <div class="container">
+            <div class="square"></div>
+        </div>
+        <div class="load">
+            Loading...
+        </div>
+    </div>
+</div>
+
+<header class="navbar">
+    <a href="#home" class="logo">
+        <span class="logo-icon">
+            EV
+        </span>
+        <span>
+            EduVoice
+        </span>
+    </a>
+    <div class="hamburger" id="menuBtn">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    <nav id="navMenu">
+        <a href="#home">
+            Home
+        </a>
+        <a href="#about">
+            About
+        </a>
+        <a href="#how">
+            How It Works
+        </a>
+        <a href="#contact">
+            Contact
+        </a>
+        <a href="#loginModal" class="nav-login">
+            Login
+        </a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="badge">
+            🎓 Student Feedback System
+        </span>
+        <h1>
+            Your Feedback.
+            <br>
+            <span>
+                Our Improvement.
+            </span>
+        </h1>
+        <p>
+            EduVoice is a simple student feedback system
+            that lets students share their honest feedback
+            about courses and teachers.
+        </p>
+        <div class="hero-buttons">
+            <a href="#loginModal" class="btn primary">
+                Give Feedback
+            </a>
+            <a href="#about" class="btn secondary">
+                Learn More
+            </a>
+        </div>
+        <div class="trust">
+            ✓ Your voice matters
+            &nbsp; • &nbsp;
+            ✓ Your feedback helps improve
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="dashboard">
+            <div class="dash-top">
+                <div>
+                    <small>
+                        COURSE FEEDBACK
+                    </small>
+                    <h3>
+                        Web Technologies
+                    </h3>
+                </div>
+                <span class="check">
+                    ✓
+                </span>
+            </div>
+            <div class="row">
+                <span>
+                    Teaching Quality
+                </span>
+                <strong>
+                    92%
+                </strong>
+            </div>
+            <div class="progress">
+                <span></span>
+            </div>
+            <div class="row">
+                <span>
+                    Overall Experience
+                </span>
+                <strong>
+                    4.6 / 5
+                </strong>
+            </div>
+            <div class="stars">
+                ★★★★★
+            </div>
+            <div class="mini">
+                <div class="avatar">
+                    S
+                </div>
+                <div>
+                    <strong>
+                        Student Feedback
+                    </strong>
+                    <p>
+                        "Clear explanations and great interaction."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <strong>
+            500+
+        </strong>
+        <span>
+            Students
+        </span>
+    </div>
+    <div class="stat">
+        <strong>
+            50+
+        </strong>
+        <span>
+            Courses
+        </span>
+    </div>
+    <div class="stat">
+        <strong>
+            1200+
+        </strong>
+        <span>
+            Feedbacks
+        </span>
+    </div>
+    <div class="stat">
+        <strong>
+            95%
+        </strong>
+        <span>
+            Response Rate
+        </span>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="heading">
+        <span class="eyebrow">
+            WHY IT MATTERS
+        </span>
+        <h2>
+            Every Voice Helps Us
+            <span>
+                Improve.
+            </span>
+        </h2>
+        <p>
+            Student feedback helps teachers and institutions
+            understand what is working well and what can
+            be improved.
+        </p>
+    </div>
+    <div class="features">
+        <div class="feature">
+            <div class="icon">
+                💬
+            </div>
+            <h3>
+                Honest Feedback
+            </h3>
+            <p>
+                Students can share their genuine opinions
+                about their learning experience.
+            </p>
+        </div>
+        <div class="feature">
+            <div class="icon">
+                👨‍🏫
+            </div>
+            <h3>
+                Better Teaching
+            </h3>
+            <p>
+                Feedback helps teachers identify strengths
+                and areas that need improvement.
+            </p>
+        </div>
+        <div class="feature">
+            <div class="icon">
+                📈
+            </div>
+            <h3>
+                Continuous Improvement
+            </h3>
+            <p>
+                Feedback can help improve courses and
+                the overall learning environment.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="how" id="how">
+    <div class="heading">
+        <span class="eyebrow">
+            SIMPLE PROCESS
+        </span>
+        <h2>
+            How It
+            <span>
+                Works
+            </span>
+        </h2>
+    </div>
+    <div class="steps">
+        <div class="step">
+            <div class="number">
+                01
+            </div>
+            <h3>
+                Login
+            </h3>
+            <p>
+                Student enters the feedback system.
+            </p>
+        </div>
+        <div class="step">
+            <div class="number">
+                02
+            </div>
+            <h3>
+                Share Feedback
+            </h3>
+            <p>
+                Rate courses and provide comments.
+            </p>
+        </div>
+        <div class="step">
+            <div class="number">
+                03
+            </div>
+            <h3>
+                Make an Impact
+            </h3>
+            <p>
+                Your feedback helps improve teaching.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="login">
+    <div>
+        <span class="eyebrow">
+            YOUR VOICE MATTERS
+        </span>
+        <h2>
+            Your Voice Can Make a Difference.
+        </h2>
+        <p>
+            Take a moment to share your experience
+            and help us build a better learning environment.
+        </p>
+    </div>
+    <a href="#loginModal" class="btn white">
+        Give Your Feedback
+    </a>
+</section>
+
+<footer id="contact">
+    <div class="footer-grid">
+        <div>
+            <div class="footer-logo">
+                <span class="logo-icon">
+                    EV
+                </span>
+                EduVoice
+            </div>
+            <p>
+                Building better education through student voices.
+            </p>
+        </div>
+        <div>
+            <h4>
+                Quick Links
+            </h4>
+            <a href="#home">
+                Home
+            </a>
+            <a href="#about">
+                About
+            </a>
+            <a href="#how">
+                How It Works
+            </a>
+        </div>
+        <div>
+            <h4>
+                Contact
+            </h4>
+            <a href="mailto:feedback@example.com">
+                feedback@EduVoice.com
+            </a>
+            <p>
+                University Student Portal
+            </p>
+        </div>
+    </div>
+    <div class="copy">
+        ©️ 2026 EduVoice. All rights reserved.
+    </div>
+</footer>
+
+<!-- ===== Login Page (Modal) ===== -->
+<div class="login-modal" id="loginModal">
+    <div class="login-box">
+        <a href="#home" class="login-close">&times;</a>
+        <div class="login-header">
+            <span class="logo-icon">
+                EV
+            </span>
+            <h2>
+                Welcome Back
+            </h2>
+            <p>
+                Login to share your feedback
+            </p>
+        </div>
+        <form class="login-form">
+            <div class="field">
+                <label for="loginEmail">
+                    Email Address
+                </label>
+                <input type="email" id="loginEmail" name="email" placeholder="you@university.edu" required>
+            </div>
+            <div class="field">
+                <label for="loginPassword">
+                    Password
+                </label>
+                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+            </div>
+            <div class="login-options">
+                <label>
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+                <a href="#">
+                    Forgot password?
+                </a>
+            </div>
+            <a href="#feedbackModal" class="login-submit">
+                    Login
+            </a>
+        </form>
+        <div class="login-divider">
+            OR
+        </div>
+        <p class="login-footer-text">
+            Don't have an account? <a href="#">Sign up</a>
+        </p>
+    </div>
+</div>
+
+<!-- ===== Feedback Page (Modal) ===== -->
+<div class="login-modal" id="feedbackModal">
+    <div class="login-box">
+        <a href="#home" class="login-close">&times;</a>
+        <div class="login-header">
+            <span class="logo-icon">
+                EV
+            </span>
+            <h2>
+                Share Feedback
+            </h2>
+            <p>
+                Tell us about your course
+            </p>
+        </div>
+        <form class="login-form">
+            <div class="field">
+                <label for="course">
+                    Select Course
+                </label>
+                <select id="course" name="course">
+                    <option>Object Oriented Programming</option>
+                    <option>Front End Engineering</option>
+                    <option>Database Management System</option>
+                    <option>Computer Networks</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="rating">
+                    Overall Rating
+                </label>
+                <select id="rating" name="rating">
+                    <option>5 - Excellent</option>
+                    <option>4 - Good</option>
+                    <option>3 - Average</option>
+                    <option>2 - Poor</option>
+                    <option>1 - Very Poor</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="comments">
+                    Your Comments
+                </label>
+                <textarea id="comments" name="comments" placeholder="Write your feedback here"></textarea>
+            </div>
+            <a href="#home" class="login-submit">
+                Submit Feedback
+            </a>
+        </form>
+    </div>
+</div>
+
+
+<script>
+    setTimeout(function () {
+        document.getElementById("loadingPage").style.display = "none";
+    }, 5000);
+
+    let menuBtn = document.getElementById("menuBtn");
+    let navMenu = document.getElementById("navMenu");
+
+    menuBtn.onclick = function () {
+        navMenu.classList.toggle("open");
+    };
+
+    let links = document.querySelectorAll("nav a");
+
+    links.forEach(function (link) {
+        link.onclick = function () {
+            navMenu.classList.remove("open");
+        };
+    });
+</script>
+
+</body>
+</html>
