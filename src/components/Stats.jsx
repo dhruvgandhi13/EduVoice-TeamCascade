@@ -1,31 +1,18 @@
-import { useState, useEffect } from "react";
-
-// Read the numbers that script1.js calculated from localStorage
-function readStats() {
-  return window.homeStats || { students: 0, courses: 0, feedbacks: 0, avg: "–" };
-}
+import { memo } from "react";
+import { useFeedback } from "../context/FeedbackContext.jsx";
 
 function Stats() {
-  const [data, setData] = useState(readStats());
-
-  // script1.js sends "statsUpdated" whenever the numbers change
-  useEffect(() => {
-    function refresh() {
-      setData(readStats());
-    }
-    window.addEventListener("statsUpdated", refresh);
-    return () => window.removeEventListener("statsUpdated", refresh);
-  }, []);
+  const { stats } = useFeedback();
 
   const items = [
-    { id: 1, value: data.students, label: "Registered Students" },
-    { id: 2, value: data.courses, label: "Courses Available" },
-    { id: 3, value: data.feedbacks, label: "Feedbacks Received" },
-    { id: 4, value: data.avg, label: "Average Rating" },
+    { id: 1, value: stats.students, label: "Registered Students" },
+    { id: 2, value: stats.courses, label: "Courses Available" },
+    { id: 3, value: stats.feedbacks, label: "Feedbacks Received" },
+    { id: 4, value: stats.avg, label: "Average Rating" },
   ];
 
   return (
-    <section className="stats">
+    <section className="stats" aria-label="Platform Statistics">
       {items.map((item) => (
         <div className="stat" key={item.id}>
           <strong>{item.value}</strong>
@@ -36,4 +23,4 @@ function Stats() {
   );
 }
 
-export default Stats;
+export default memo(Stats);

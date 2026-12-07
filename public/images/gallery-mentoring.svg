@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Faculty Mentorship">
+  <rect width="640" height="380" rx="24" fill="#F3F6F1"/>
+  <circle cx="230" cy="145" r="56" fill="#24483F"/>
+  <path d="M142 296c0-48 39-84 88-84s88 36 88 84" fill="#24483F"/>
+  <circle cx="410" cy="155" r="48" fill="#5F8068"/>
+  <path d="M332 296c0-42 35-74 78-74s78 32 78 74" fill="#5F8068"/>
+  <rect x="255" y="54" width="136" height="44" rx="22" fill="#C96A4A"/>
+  <circle cx="298" cy="76" r="6" fill="#FFFFFF"/>
+  <circle cx="323" cy="76" r="6" fill="#FFFFFF"/>
+  <circle cx="348" cy="76" r="6" fill="#FFFFFF"/>
+</svg>

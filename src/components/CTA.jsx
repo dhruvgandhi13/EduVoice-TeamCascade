@@ -1,6 +1,18 @@
-import { openPortal } from "../helpers.js";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function CTA() {
+  const { isAuthenticated, isAdmin, openLoginModal } = useAuth();
+  const navigate = useNavigate();
+
+  function handleClick() {
+    if (isAuthenticated) {
+      navigate(isAdmin ? "/admin" : "/portal");
+    } else {
+      openLoginModal("/portal");
+    }
+  }
+
   return (
     <section className="cta" id="login">
       <div>
@@ -11,7 +23,7 @@ function CTA() {
           learning environment.
         </p>
       </div>
-      <button className="btn white" onClick={openPortal}>
+      <button type="button" className="btn white" onClick={handleClick}>
         Give Your Feedback
       </button>
     </section>

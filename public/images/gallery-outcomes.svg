@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Curriculum Growth">
+  <rect width="640" height="380" rx="24" fill="#F7F3EA"/>
+  <rect x="70" y="64" width="500" height="252" rx="20" fill="#FFFFFF" stroke="#DDE4DE" stroke-width="4"/>
+  <circle cx="176" cy="190" r="64" fill="#E8F0EA"/>
+  <path d="M148 190l20 20 38-42" fill="none" stroke="#24483F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="278" y="116" width="242" height="22" rx="11" fill="#24483F"/>
+  <rect x="278" y="160" width="206" height="16" rx="8" fill="#5F8068"/>
+  <rect x="278" y="196" width="224" height="16" rx="8" fill="#DDE4DE"/>
+  <rect x="278" y="236" width="150" height="34" rx="10" fill="#C96A4A"/>
+</svg>

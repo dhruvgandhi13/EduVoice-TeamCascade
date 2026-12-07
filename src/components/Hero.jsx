@@ -1,6 +1,19 @@
-import { openPortal } from "../helpers.js";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function Hero() {
+  const { isAuthenticated, isAdmin, openLoginModal } = useAuth();
+  const navigate = useNavigate();
+
+  function handleGiveFeedback(e) {
+    e.preventDefault();
+    if (isAuthenticated) {
+      navigate(isAdmin ? "/admin" : "/portal");
+    } else {
+      openLoginModal("/portal");
+    }
+  }
+
   return (
     <section className="hero" id="home">
       <div className="hero-content">
@@ -15,12 +28,12 @@ function Hero() {
           their honest feedback about courses and teachers.
         </p>
         <div className="hero-buttons">
-          <a href="#loginModal" className="btn primary" onClick={openPortal}>
-            Give Feedback
+          <a href="#loginModal" className="btn primary" onClick={handleGiveFeedback}>
+            {isAuthenticated ? "Open My Portal" : "Give Feedback"}
           </a>
-          <a href="#about" className="btn secondary">
-            Learn More
-          </a>
+          <Link to="/courses" className="btn secondary">
+            Explore Courses
+          </Link>
         </div>
         <div className="trust">
           ✓ Your voice matters &nbsp; • &nbsp; ✓ Your feedback helps improve

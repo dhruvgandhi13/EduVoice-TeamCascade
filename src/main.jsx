@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
+import "../public/style1.css";
+import "./styles/eduvoice-react.css";
 
-// Find the <div id="root"> in index.html and draw our App inside it
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
